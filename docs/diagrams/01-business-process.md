@@ -8,11 +8,12 @@ Last reviewed: 2026-11-28 · commit `a3b11fa`
 
 ```mermaid
 flowchart LR
-  V["Visitor opens the board"] --> WIN["pick window 24H, 7D or 30D"]
-  WIN --> SAM["SAMPLES[range] from lib/popular-pages.ts, hard-coded"]
+  V["Visitor opens the board: starts on 7D"] --> SAM["SAMPLES[range] from lib/popular-pages.ts, hard-coded"]
+  V -.->|"optional"| WIN["switch window 24H, 7D or 30D"] -.-> SAM
   SAM --> RANK["rankRoutes: busiest first"]
   RANK --> SUM["total visits, top route, its share, bar widths"]
-  SUM --> VIEW["board shows movement and status per route"]
+  SUM --> VIEW["board shows movement per route; Selected page (top route at first) shows status"]
+  VIEW -.->|"pick a row"| PICK["Selected page updates to that route"]
   AG["Caller POST /api/mcp"] --> MCP["JSON-RPC: get_board, get_route over the same sample, sample true"]
   MCP -->|"unknown tool or method"| ERR["JSON-RPC error"]
   ERRS["Browser or server error"] --> SEN["Sentry, errors only, only when NEXT_PUBLIC_SENTRY_DSN is set"]
@@ -22,7 +23,7 @@ flowchart LR
 
 Sources: `components/popular-board.tsx`, `lib/popular-pages.ts`, `app/api/mcp/route.ts`, `lib/sentry.ts`, `next.config.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
 
-ข้อเท็จจริงจากโค้ด: ตัวเลขทุกตัวเขียนตายตัวในโค้ด ไม่มีการเก็บ page view; `/more-projects` เป็น 308 ไป `https://bookchaowalit.com/`
+ข้อเท็จจริงจากโค้ด: เฉพาะข้อมูลตัวอย่างต้นทาง (`SAMPLES`) ที่เขียนตายตัวในโค้ด ส่วนยอดรวม สัดส่วน และความกว้างแท่งคำนวณจากชุดนั้นเมื่อเปลี่ยนช่วงเวลา ไม่มีการเก็บ page view; `/more-projects` เป็น 308 ไป `https://bookchaowalit.com/`
 
 ## To-Be (PRODUCT.md §Live URL and deploy state)
 
