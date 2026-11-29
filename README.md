@@ -4,7 +4,7 @@ A route board over authored sample traffic: four portfolio routes with visits, m
 windows (24H, 7D, 30D). Switching the window switches the sample; total, top route, its share and the bar widths are
 computed from it. No analytics source is connected.
 
-Live: https://popular-pages.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://popular-pages.bookchaowalit.com (Vercel Git deploy: a push to `main` starts a deploy; see `PRODUCT.md`).
 
 ## What it does not do
 

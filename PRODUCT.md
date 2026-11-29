@@ -29,11 +29,8 @@ A portfolio visitor who wants to see how a small route-performance board reads.
 ## Live URL and deploy state
 
 - Live: https://popular-pages.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-popular-pages-frontend` is deployed only by CLI (last production 2026-10-23 12:11,
-  CLI deploy of commit fa65e91, the Next 16.4.2 security patch) and its Git link names the old repository
-  `bookchaowalit/bookchaowalit-popular-pages-frontend`, so a push to `main` does not deploy. The live site lags `main`
-  (window switch changes only a label, template MCP route, no Sentry) until the owner reconnects Vercel Git to this
-  repository (owner action D9). `NEXT_PUBLIC_SENTRY_DSN` is already set on the Vercel project (Sentry project
+- The Vercel project `bookchaowalit-popular-pages-frontend` is Git-linked to this repository (production branch `main`), so a push to `main` starts a production deploy (production updates once the build succeeds) (verified 2026-11-28 via the Vercel API). Production was at commit 1302577 (main HEAD, deployed via Vercel Git) on that date.
+  `NEXT_PUBLIC_SENTRY_DSN` is already set on the Vercel project (Sentry project
   `marketing-popular-pages-web`, org `personal-yu0`).
 
 ## Boundaries
